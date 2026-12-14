@@ -1,0 +1,10 @@
+{
+  "workouts": [
+    { "id": "1", "title": "Carrera ligera", "duration": 30, "category": "cardio" },
+    { "id": "2", "title": "Rutina de pecho y espalda", "duration": 45, "category": "fuerza" },
+    { "id": "3", "title": "HIIT quema grasa", "duration": 20, "category": "cardio" },
+    { "id": "4", "title": "Piernas y glúteos", "duration": 50, "category": "fuerza" },
+    { "id": "5", "title": "Yoga matutino", "duration": 25, "category": "flexibilidad" },
+    { "id": "6", "title": "Remo en máquina", "duration": 35, "category": "cardio" }
+  ]
+}

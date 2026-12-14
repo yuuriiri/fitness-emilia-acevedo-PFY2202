@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap');
+
+:root {
+  --cream: #edece8;
+  --sand: #d1cbc0;
+  --sage: #bdbaa8;
+  --mocha: #ad9786;
+  --ink: #47413a;
+  --ink-deep: #2b2723;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--cream);
+  background-image: radial-gradient(var(--sand) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+/* ---------- Títulos ---------- */
+h1,
+h2,
+h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--ink-deep);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h1::after {
+  content: ' 🏋️';
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+h1:hover::after {
+  transform: rotate(-20deg) scale(1.2);
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+header {
+  border-bottom: 3px solid var(--ink);
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+}
+
+/* ---------- Enlaces ---------- */
+a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--ink-deep);
+  background: var(--sand);
+}
+
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Filtro ---------- */
+label {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+select {
+  font: inherit;
+  color: var(--ink-deep);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+/* ---------- Estados ---------- */
+[role='status'],
+[role='alert'] {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 3px dashed var(--ink);
+  border-radius: 12px;
+  background: var(--sand);
+  font-weight: 500;
+}
+
+[role='alert'] {
+  background: var(--mocha);
+  color: var(--ink-deep);
+}
+
+/* ---------- Lista y tarjetas ---------- */
+.workout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.workout-card {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: pop-in 0.45s ease backwards;
+}
+
+.workout-card:nth-child(2) { animation-delay: 0.07s; }
+.workout-card:nth-child(3) { animation-delay: 0.14s; }
+.workout-card:nth-child(4) { animation-delay: 0.21s; }
+.workout-card:nth-child(5) { animation-delay: 0.28s; }
+.workout-card:nth-child(6) { animation-delay: 0.35s; }
+
+.workout-card:hover {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  box-shadow: 10px 10px 0 var(--mocha);
+}
+
+.workout-card h3 {
+  font-size: 1.3rem;
+  margin-top: 12px;
+}
+
+.workout-card p {
+  margin: 0 0 12px;
+}
+
+/* ---------- Etiquetas de categoría ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: var(--sage);
+  color: var(--ink);
+}
+
+.badge-cardio {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.badge-fuerza {
+  background: var(--mocha);
+  color: var(--ink-deep);
+}
+
+.badge-flexibilidad {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+.badge-cardio::before { content: '🏃 '; }
+.badge-fuerza::before { content: '💪 '; }
+.badge-flexibilidad::before { content: '🧘 '; }
+
+/* ---------- Detalle ---------- */
+.workout-detail {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 8px 8px 0 var(--mocha);
+  animation: pop-in 0.45s ease backwards;
+}
+
+.workout-detail > a {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.workout-detail ul {
+  list-style: none;
+  counter-reset: exercise;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.workout-detail li {
+  counter-increment: exercise;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: var(--sand);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.workout-detail li::before {
+  content: counter(exercise);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 800;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
